@@ -1,6 +1,6 @@
 # Rúbrica de Evaluación: Taller de Frameworks CSS y Flujo de Git
 
-**Nombre del Estudiante:** _________________________
+**Nombre del Estudiante:** Santiago Varela Manjarres
 **Calificación Final:** _______ / 100
 
 ---
