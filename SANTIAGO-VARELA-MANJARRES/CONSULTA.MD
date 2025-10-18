@@ -126,4 +126,33 @@ border-radius: 4px;
 cursor: pointer;
 }
 
+SOLUCION DE PREGUNTAS DE Frameworks y CSS Puro - Conflictos y Convivencia: 
 
+5.1 R//: Sí. Implicaciones y orden recomendados:
+
+Cargar primero el framework (Bootstrap/Tailwind compiled CSS) y después tu hoja personalizada styles.css. Así tus reglas pueden sobrescribir (cascade) al framework cuando uses la misma especificidad o más.
+
+Orden sugerido en <head>:
+
+<link rel="stylesheet" href="bootstrap.css">
+<link rel="stylesheet" href="tailwind.css"> 
+<link rel="stylesheet" href="styles.css"> 
+
+5.2 R//: 
+Especificidad determina qué regla gana: id (#id) > clases (.clase) > etiquetas (div).
+
+Un selector como .btn-primary (framework) puede ser sobrescrito por una regla más específica, por ejemplo #mi-boton-especial o .mi-clase .btn-primary o usando !important.
+
+Conflictos aparecen cuando intentas sobrescribir una clase del framework sin la especificidad adecuada o sin tener en cuenta el orden de carga.
+
+5.3 R//: Puede ser posible, pero generalmente no lo recomiendan mucho por:
+
+Reseteos/estilos globales duplicados (ambos frameworks aplican resets/normalize).
+
+Colisión de nombres y estilos inesperados.
+
+Tamaño y rendimiento: cargar dos frameworks aumenta el CSS total.
+
+Complejidad: mantenimiento más difícil (¿qué clase usar en cada caso?).
+
+y si se llega a utilizar elige uno principalmente (ej. Bootstrap) y usa utilidades puntuales del otro solo si están aisladas y optimizadas; preferible usar solo uno + CSS propio o Bootstrap + BEM.
