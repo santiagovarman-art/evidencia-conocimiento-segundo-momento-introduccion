@@ -1,4 +1,4 @@
-SOLUCION PREGUNTAS DE Frameworks de CSS: 
+SOLUCION PREGUNTAS DE Frameworks de CSS:
 
 1.1 R//: Un Framework de CSS es una coleccion organizada de estilos, componentes y utilidades que ya hechas que facilitan a construir interfaces coherentes y responsivas.
 
@@ -8,21 +8,20 @@ ANALOGÍA: Es como un kit de muebles prefabricados (tipo IKEA): trae piezas (cla
 
 VENTAJAS:
 
- Productividad: acelera prototipados y desarrollo.
- Consistencia y Mantenimiento: estilos coherentes entre vistas y equipos teniendo menos bugs visuales.
-
+Productividad: acelera prototipados y desarrollo.
+Consistencia y Mantenimiento: estilos coherentes entre vistas y equipos teniendo menos bugs visuales.
 
 SOLUCION PREGUNTAS DE Bootstrap CSS - El Ecosistema Basado en Componentes:
 
- 2.1 R//: Ofrece componentes pre diseñados (cards, navbars, modals) + sistema de grid y utilidades. La idea es ensamblar UI con clases y componentes ya probados.
+2.1 R//: Ofrece componentes pre diseñados (cards, navbars, modals) + sistema de grid y utilidades. La idea es ensamblar UI con clases y componentes ya probados.
 
- 2.2 R//:
+2.2 R//:
 
 .container: centra y ajusta el ancho del contenido segun breakpoints.
 
- .row: fila del sistema de grid que contiene columnas.
+.row: fila del sistema de grid que contiene columnas.
 
- .col, .col-6, .col-md-4: columnas responsivas del grid.
+.col, .col-6, .col-md-4: columnas responsivas del grid.
 
 .btn: estilo base de boton (padding, borde, cursor).
 
@@ -38,7 +37,7 @@ SOLUCION PREGUNTAS DE Bootstrap CSS - El Ecosistema Basado en Componentes:
 
 .img-fluid: imagen responsiva.
 
-2.3 R//: 
+2.3 R//:
 
 VENTAJAS:
 Rápido prototipado y componentes listos.
@@ -46,13 +45,13 @@ Gran compatibilidad cross-browser y mucha documentación/recursos.
 
 DESVENTAJAS:
 Puede producir HTML menos "limpio" (muchas clases) y look genérico si no se personaliza.
-Peso extra si no se optimiza (se cargan estilos que no usas). 
+Peso extra si no se optimiza (se cargan estilos que no usas).
 
-SOLUCION PREGUNTAS DE Tailwind CSS - El Enfoque "Utility-First": 
+SOLUCION PREGUNTAS DE Tailwind CSS - El Enfoque "Utility-First":
 
 3.1 R//: Tailwind es utility-first: ofrece cientos de clases pequeñas (p. ej. p-4, text-center, flex) que aplican propiedades CSS puntuales. En lugar de componentes predefinidos, construyes componentes combinando utilidades. Diferencia clave: Bootstrap ofrece componentes listos; Tailwind ofrece ladrillos (utilidades) para componer.
 
-3.2 R//: 
+3.2 R//:
 text-center — text-align: center;
 
 p-4 — padding: 1rem; (ejemplo depende de la escala)
@@ -73,7 +72,7 @@ items-center — align-items: center; (en contenedor flex)
 
 justify-center — justify-content: center; (en contenedor flex)
 
-3.3 R//: 
+3.3 R//:
 
 Ventajas:
 
@@ -87,10 +86,44 @@ Curva de aprendizaje distinta (muchas clases utilitarias en HTML).
 
 HTML puede verse “cargado” de clases (aunque algunos usan componentes/partials para ocultarlo).
 
+SOLUCION PREGUNTAS DE BEM - Organizando CSS Puro:
 
+4.1 R//: es una metodología de nombres para clases CSS que hace más claro a qué componente pertenece cada regla.
 
+Block: componente independiente (ej. product-card).
 
-     
+Element: parte del bloque, dependiente del block (ej. product-card\_\_title).
 
+Modifier: variante del block/element (ej. product-card--featured o product-card\_\_button--primary).
+
+4.2 R//: Previene colisiones de estilos y hace que el CSS sea mas legible y mantenible: las clases son explicitas y locales al componente (menos reglas globales, menos efectos en cascada no deseados)
+
+4.3 R//:
+CODIGO HTML:
+
+<article class="product-card">
+  <img src="producto.jpg" alt="Nombre producto" class="product-card__image">
+  <h3 class="product-card__title">Nombre del producto</h3>
+  <p class="product-card__price">$19.99</p>
+  <button class="product-card__button product-card__button--primary">Añadir</button>
+</article>
+CODIGO CSS:
+
+.product-card {
+border: 1px solid #ddd;
+padding: 1rem;
+border-radius: 8px;
+background-color: #fff;
+max-width: 250px;
+}
+
+.product-card\_\_button--primary {
+background-color: #0d6efd;
+color: #fff;
+border: none;
+padding: 0.5rem 1rem;
+border-radius: 4px;
+cursor: pointer;
+}
 
 
