@@ -103,8 +103,8 @@ CODIGO HTML:
 
 <article class="product-card">
   <img src="producto.jpg" alt="Nombre producto" class="product-card__image">
-  <h3 class="product-card__title">Nombre del producto</h3>
-  <p class="product-card__price">$19.99</p>
+  <h3 class="product-card__title">Cargador</h3>
+  <p class="product-card__price">$19.000</p>
   <button class="product-card__button product-card__button--primary">Añadir</button>
 </article>
 CODIGO CSS:
@@ -156,3 +156,25 @@ Tamaño y rendimiento: cargar dos frameworks aumenta el CSS total.
 Complejidad: mantenimiento más difícil (¿qué clase usar en cada caso?).
 
 y si se llega a utilizar elige uno principalmente (ej. Bootstrap) y usa utilidades puntuales del otro solo si están aisladas y optimizadas; preferible usar solo uno + CSS propio o Bootstrap + BEM.
+
+SOLUCION DE PREGUNTAS DE Comparación y Veredicto Final:
+
+6.1 R//: 
+
+  Enfoque                                                    Bootstrap                                   Tailwind        CSS puro + BEM                          
+
+ Curva de aprendizaje                             Baja (fácil empezar)                     Media (nuevo paradigma)      Media-Alta (conceptos CSS)              
+ Nivel de personalización                   Moderado (temas/variables)                        Alto (control total)      Muy alto (total control)                
+ "Limpieza" del HTML              HTML con muchas clases de componente                  HTML con muchas utilidades      HTML limpio (clases BEM significativas) 
+ Velocidad de prototipado                                   Muy alta               Alta (rápido si conoces clases)      Baja (hay que escribir todo)            
+ Mantenimiento / Escalabilidad                  Bueno con convenciones    Muy bueno si se estructura (componentes)      Muy bueno con BEM y disciplina          
+
+6.2 R//: 
+
+Bootstrap: proyectos con entrega rápida, equipos pequeños o cuando se necesita interfaz estándar (dashboards internos, landing pages rápidas).
+
+Tailwind: proyectos donde se desea diseño altamente personalizado y control fino (aplicaciones con UI propia, productos de marca) y donde el equipo está cómodo con utilidades.
+
+CSS puro + BEM: proyectos grandes a largo plazo donde la semántica y mantenimiento del CSS importan mucho (aplicaciones empresariales con CSS escrito a medida, o cuando se quiere evitar dependencias externas).
+
+Justificación: escoge según trade-off entre velocidad de entrega (Bootstrap), control/consumo mínimo de CSS (Tailwind + Purge) y mantenibilidad/semántica (BEM).
